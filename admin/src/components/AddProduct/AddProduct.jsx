@@ -3,8 +3,8 @@ import './AddProduct.css';
 import upload_area from '../../assets/upload_area.svg';
 
 function AddProduct() {
-  const [imageFile, setImageFile] = useState(null);       // This stores the actual file
-  const [imagePreview, setImagePreview] = useState(null); // This stores the preview URL
+  const [imageFile, setImageFile] = useState(null);       // Stores the actual file
+  const [imagePreview, setImagePreview] = useState(null); // Stores the preview URL
 
   const [productDetails, setProductDetails] = useState({
     name: "",
@@ -21,8 +21,8 @@ function AddProduct() {
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (file) {
-      setImageFile(file); // store file for upload
-      setImagePreview(URL.createObjectURL(file)); // store preview for display
+      setImageFile(file);
+      setImagePreview(URL.createObjectURL(file));
     }
   };
 
@@ -31,7 +31,7 @@ function AddProduct() {
 
     let responseData;
     let formData = new FormData();
-    formData.append('product', imageFile); // use actual file object
+    formData.append('product', imageFile);
 
     try {
       const response = await fetch('http://localhost:4000/upload', {
@@ -51,7 +51,6 @@ function AddProduct() {
           image: responseData.image_url,
         };
 
-        // Send product details to backend
         const res = await fetch('http://localhost:4000/addproduct', {
           method: 'POST',
           headers: {
@@ -63,6 +62,17 @@ function AddProduct() {
         const resData = await res.json();
         console.log("Product added:", resData);
         alert("Product successfully added!");
+
+        // ✅ Reset form after successful addition
+        setProductDetails({
+          name: "",
+          image: "",
+          category: "women",
+          new_price: "",
+          old_price: ""
+        });
+        setImageFile(null);
+        setImagePreview(null);
       } else {
         alert("Image upload failed!");
       }
